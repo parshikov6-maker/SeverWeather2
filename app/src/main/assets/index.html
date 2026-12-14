@@ -37,7 +37,7 @@ select,button{font:inherit;color:var(--ink);background:rgba(255,255,255,.08);bor
 </main>
 <script>
 const cities={'Мурманск':[68.9585,33.0827],'Североморск':[69.0690,33.4162],'Апатиты':[67.5671,33.3930],'Кировск':[67.6148,33.6716],'Мончегорск':[67.9397,32.9156],'Оленегорск':[68.1422,33.2622],'Кандалакша':[67.1569,32.4142],'Кола':[68.8786,33.0263],'Полярные Зори':[67.3661,32.4981],'Заполярный':[69.4132,30.7983],'Никель':[69.4129,30.2219],'Умба':[66.6871,34.3429],'Териберка':[69.1609,35.1453],'Ревда':[67.9371,34.5500]};
-const $=id=>document.getElementById(id),sel=$('city');Object.keys(cities).forEach(n=>sel.add(new Option(n,n)));sel.value=localStorage.getItem('city')||'Мурманск';
+const $=id=>document.getElementById(id),sel=$('city');Object.keys(cities).forEach(n=>sel.add(new Option(n,n)));sel.value=localStorage.getItem('city')||'Мурманск';if(window.AndroidBridge){AndroidBridge.setCity(sel.value)}
 const codes={0:['☀️','Ясно'],1:['🌤️','Преимущественно ясно'],2:['⛅','Переменная облачность'],3:['☁️','Пасмурно'],45:['🌫️','Туман'],48:['🌫️','Изморозь'],51:['🌦️','Морось'],53:['🌦️','Морось'],55:['🌧️','Сильная морось'],61:['🌧️','Небольшой дождь'],63:['🌧️','Дождь'],65:['🌧️','Сильный дождь'],71:['🌨️','Небольшой снег'],73:['❄️','Снег'],75:['❄️','Сильный снег'],80:['🌦️','Ливень'],81:['🌧️','Ливень'],82:['🌧️','Сильный ливень'],95:['⛈️','Гроза'],96:['⛈️','Гроза с градом'],99:['⛈️','Сильная гроза']};
 const fmtDate=s=>new Date(s+'T12:00:00').toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}),fmtTime=s=>new Date(s).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}),round=v=>Math.round(v);
 function extremes(times,values,start,end){const found=[];for(let i=Math.max(1,start);i<Math.min(end,values.length-1);i++){const v=values[i],a=values[i-1],b=values[i+1];if(!Number.isFinite(v)||!Number.isFinite(a)||!Number.isFinite(b))continue;if((v>=a&&v>b)||(v<=a&&v<b))found.push({time:times[i],value:v,high:v>=a&&v>b})}return found}
@@ -58,5 +58,5 @@ $('radarPrev').addEventListener('click',()=>{if(radarIndex>0){radarIndex--;radar
 $('radarNext').addEventListener('click',()=>{if(radarIndex<radarFrames.length-1){radarIndex++;radarRender()}});
 $('radarPlay').addEventListener('click',()=>{if(radarTimer){clearInterval(radarTimer);radarTimer=null;$('radarPlay').textContent='▶ Анимация';return}if(!radarFrames.length)return;$('radarPlay').textContent='Ⅱ Пауза';radarTimer=setInterval(()=>{radarIndex=radarIndex>=radarFrames.length-1?0:radarIndex+1;radarRender()},650)});
 
-sel.addEventListener('change',()=>{localStorage.setItem('city',sel.value);load();if(radarMap){const [lat,lon]=cities[sel.value];radarMap.setView([lat,lon],5)}});$('refresh').addEventListener('click',load);load();
+sel.addEventListener('change',()=>{localStorage.setItem('city',sel.value);if(window.AndroidBridge){AndroidBridge.setCity(sel.value)}load();if(radarMap){const [lat,lon]=cities[sel.value];radarMap.setView([lat,lon],5)}});$('refresh').addEventListener('click',load);load();
 </script></body></html>
