@@ -55,7 +55,7 @@ class WeatherWidgetProvider : AppWidgetProvider() {
                 val coordinates = cities[city] ?: cities.getValue("Мурманск")
                 val cached = prefs.getString("last_widget_weather", null)
                 val result = try {
-                    val url = "https://api.open-meteo.com/v1/forecast?latitude=${coordinates.first}&longitude=${coordinates.second}&timezone=Europe%2FMoscow&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m"
+                    val url = "https://api.open-meteo.com/v1/forecast?latitude=${coordinates.first}&longitude=${coordinates.second}&timezone=Europe%2FMoscow&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,pressure_msl,relative_humidity_2m"
                     val connection = (URL(url).openConnection() as HttpURLConnection).apply {
                         connectTimeout = 10000
                         readTimeout = 10000
