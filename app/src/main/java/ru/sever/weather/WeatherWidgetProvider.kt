@@ -78,7 +78,7 @@ class WeatherWidgetProvider : AppWidgetProvider() {
                         views.setTextViewText(R.id.widget_temp, "${result.optDouble("temperature_2m").roundToInt()}°")
                         views.setTextViewText(R.id.widget_icon, icon)
                         views.setTextViewText(R.id.widget_desc, description)
-                        views.setTextViewText(R.id.widget_details, "💨 ${result.optDouble("wind_speed_10m").roundToInt()} км/ч   ·   ощущается ${result.optDouble("apparent_temperature").roundToInt()}°")
+                        views.setTextViewText(R.id.widget_details, "💨 ${result.optDouble(\"wind_speed_10m\").roundToInt()} км/ч · порывы ${result.optDouble(\"wind_gusts_10m\").roundToInt()} · ощущается ${result.optDouble(\"apparent_temperature\").roundToInt()}°")
                         val stamp = prefs.getLong("last_widget_update", 0L)
                         val time = if (stamp > 0) java.text.SimpleDateFormat("HH:mm", Locale("ru")).format(java.util.Date(stamp)) else "—"
                         views.setTextViewText(R.id.widget_updated, if (stamp > 0) "Обновлено в $time · нажми для подробностей" else "Нет подключения · нажми для повтора")
